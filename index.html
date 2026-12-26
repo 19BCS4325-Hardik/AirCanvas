@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Draw in the air with your webcam. Hand tracking and doodle recognition run entirely in your browser." />
+    <title>AirCanvas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <video id="video" playsinline muted></video>
+    <canvas id="slide" hidden></canvas>
+    <canvas id="drawing" class="layer"></canvas>
+    <canvas id="debug" class="layer" hidden></canvas>
+
+    <main id="ui" hidden>
+      <div id="toolbar" class="bar" role="toolbar" aria-label="Brush">
+        <div id="colors"></div>
+        <span class="divider"></span>
+        <div id="sizes"></div>
+      </div>
+
+      <div id="actions" class="bar" role="toolbar" aria-label="Actions">
+        <button data-dwell id="undo" title="Undo (Z)">↩︎<small>Undo</small></button>
+        <button data-dwell id="save" title="Save drawing as PNG (S)">⬇︎<small>Save</small></button>
+        <button data-dwell id="present" title="Presentation mode (P)" aria-pressed="false">▣<small>Present</small></button>
+        <button data-dwell id="mute" title="Sound (M)" aria-pressed="false">♪<small>Sound</small></button>
+        <button data-dwell id="help" title="Show gestures (H)">?<small>Help</small></button>
+      </div>
+
+      <div id="slidebar" class="bar" hidden>
+        <button data-dwell id="prev" title="Previous slide (←)" aria-label="Previous slide">‹</button>
+        <span id="page">No slides</span>
+        <button data-dwell id="next" title="Next slide (→)" aria-label="Next slide">›</button>
+        <span class="divider"></span>
+        <button data-dwell id="tool" class="wide" title="Switch pointing between laser and pen (L)">Laser</button>
+        <button id="open" class="wide" title="Click with the mouse to open images or a PDF">Open…</button>
+        <input id="files" type="file" accept="image/*,application/pdf,.pdf" multiple hidden />
+      </div>
+
+      <section id="empty" hidden>
+        <h2>No slides yet</h2>
+        <p>Use <b>Open…</b> below, or drop images or a PDF anywhere on this page. Files stay on your computer.</p>
+      </section>
+
+      <section id="guesses" hidden aria-live="polite">
+        <h2>Looks like…</h2>
+        <ol></ol>
+      </section>
+
+      <div id="status"><b id="gesture">No hand</b><span id="fps"></span></div>
+    </main>
+
+    <section id="onboarding" class="overlay" hidden>
+      <div class="card">
+        <h2>Draw with your hand</h2>
+        <ul>
+          <li><i>☝️</i><b>Draw</b><span>Index finger up</span></li>
+          <li><i>✌️</i><b>Move</b><span>Two fingers up: moves without drawing</span></li>
+          <li><i>⏱️</i><b>Select</b><span>Hold your fingertip on a button for 1 second</span></li>
+          <li><i>🤏</i><b>Grab</b><span>Pinch a doodle to move it; pinch with both hands to resize</span></li>
+          <li><i>✊</i><b>Undo</b><span>Make a fist</span></li>
+          <li><i>🖐️</i><b>Clear</b><span>Hold an open palm still for 1.5 seconds</span></li>
+          <li><i>👋</i><b>Change slide</b><span>In presentation mode, swipe an open palm left or right</span></li>
+          <li><i>✨</i><b>Recognise</b><span>Pause after drawing and AirCanvas guesses what it is</span></li>
+        </ul>
+        <button data-dwell id="gotit" class="primary">Start drawing</button>
+      </div>
+    </section>
+
+    <section id="start" class="overlay">
+      <div class="card">
+        <h1>AirCanvas</h1>
+        <p>Draw in the air with your finger. Your webcam video is processed in this browser and never leaves your computer.</p>
+        <p id="error" role="alert" hidden></p>
+        <button id="enable" class="primary">Enable camera</button>
+      </div>
+    </section>
+
+    <div id="toast" role="status"></div>
+    <canvas id="fx" class="layer"></canvas>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
